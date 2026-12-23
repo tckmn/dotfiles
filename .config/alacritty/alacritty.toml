@@ -1,8 +1,10 @@
+[general]
 import = ["~/.cache/cocyc/alacritty.toml"]
 
 [font]
 normal = { family = 'DejaVu Sans Mono' }
 size = 9.75
+# offset.y = 10
 
 [window]
 dimensions = { columns = 80, lines = 24 }

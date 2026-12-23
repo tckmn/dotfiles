@@ -1,3 +1,2 @@
-xss-lock slock &
-mpd .config/mpd/mpd.conf
+pgrep mpd >/dev/null || mpd .config/mpd/mpd.conf
 exec i3

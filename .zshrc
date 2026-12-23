@@ -82,7 +82,7 @@ alias nr='nix repl "<nixpkgs>"'
 alias ape='nix-shell --run "autoPatchelf ." -p autoPatchelfHook'
 alias bn='nix-build --option build-use-sandbox true -A'
 br() { nix-build --option build-use-sandbox true -E "(import <nixpkgs> {}).callPackage ./pkgs/$1 {}" }
-b() { [ -n "$1" ] && \light -S "$1" || light -G }
+b() { [ -n "$1" ] && brightnessctl s "$1" || brightnessctl g }
 comms() { comm "$1" <(sort "$2") <(sort "$3") }
 alias v=$(which nvim >/dev/null && echo nvim || echo vim)
 xv() {
@@ -97,7 +97,7 @@ alias qcp='qcp -fdo'
 alias lhd='lighttpd -f lighttpd.conf'
 alias tck='mutt -F ~/.config/mutt/tck_muttrc'
 alias z='zathura --fork'
-alias python=python3
+# alias python=python3
 да(){yes ${@:-д}}
 dump() { objdump -sj .text $1 | tail -n+5 | cut -c 10-44 | tr -d ' ' | paste -sd '' }
 alias pd='sqlite3 ~/.local/share/pzplus/p.db'
@@ -134,7 +134,7 @@ PS1="$([ -n "$IN_NIX_SHELL" ] && echo 'nix-shell:')%K{red}%F{white}%n@%m%f%k:%B%
 RPROMPT=
 
 # ssh-agent
-if [ $(find ~/.ssh -iname '*.pub' -printf x) ] && which ssh-agent >/dev/null
+if [ $(find ~/.ssh -iname '*.pub' -printf x 2>/dev/null) ] && which ssh-agent >/dev/null
 then
     if pgrep -u $UID ssh-agent >/dev/null
     then
@@ -187,3 +187,6 @@ export GPG_TTY=$(tty)
 
 export stm=~/.steam/steam/steamapps/common
 export SSH_ASKPASS=
+
+# direnv
+if which direnv >/dev/null; then eval "$(direnv hook zsh)"; fi

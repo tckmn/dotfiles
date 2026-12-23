@@ -10,6 +10,8 @@ force_focus_wrapping yes
 mouse_warping none
 set $conf ~/.config/i3
 set $bin ~/.config/i3/bin
+#bindsym r exec tmux send-keys -t sts p Enter
+#bindsym t exec tmux send-keys -t sts n Enter
 bindsym $mod+Return exec rofi -show run
 bindsym $mod+Shift+Return exec rofi -show window
 bindsym $mod+apostrophe exec i3-sensible-terminal
@@ -36,7 +38,7 @@ bindsym $mod+d kill
 bindsym $mod+backslash split h
 bindsym $mod+minus split v
 bindsym $mod+f fullscreen toggle
-bindsym $mod+Shift+f exec xdotool getactivewindow windowmove 0 0 windowsize 100% 100%
+bindsym $mod+Shift+f exec xdotool getactivewindow windowmove 0 0 windowsize 1920 1080
 bindsym $mod+q layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
@@ -69,15 +71,15 @@ bindsym $mod+Shift+comma move container to workspace prev
 bindsym $mod+period workspace next
 bindsym $mod+Shift+period move container to workspace next
 bindsym $mod+x exec $bin/rename-wksp
-bindsym $mod+u focus output eDP-1
-bindsym $mod+Shift+u move container to output eDP-1
-bindsym $mod+Control+u move workspace to output eDP-1
-bindsym $mod+i focus output HDMI-1
-bindsym $mod+Shift+i move container to output HDMI-1
-bindsym $mod+Control+i move workspace to output HDMI-1
-bindsym $mod+o focus output HDMI-2
-bindsym $mod+Shift+o move container to output HDMI-2
-bindsym $mod+Control+o move workspace to output HDMI-2
+bindsym $mod+u focus output eDP
+bindsym $mod+Shift+u move container to output eDP
+bindsym $mod+Control+u move workspace to output eDP
+bindsym $mod+i focus output DP-1-2.8
+bindsym $mod+Shift+i move container to output DP-1-2.8
+bindsym $mod+Control+i move workspace to output DP-1-2.8
+bindsym $mod+o focus output DP-1-2.1.1
+bindsym $mod+Shift+o move container to output DP-1-2.1.1
+bindsym $mod+Control+o move workspace to output DP-1-2.1.1
 bindsym $mod+z scratchpad show
 bindsym $mod+Shift+z move scratchpad
 bindsym $mod+Shift+s sticky toggle
@@ -85,8 +87,8 @@ bindsym $mod+Shift+t exec $bin/toggle-border
 bindsym $mod+Shift+c exec ppi3 $conf/_config $conf/config && i3-msg reload
 bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'exit i3?' -b 'yes' 'i3-msg exit'
-bindsym Print exec maim -u $(date +"$(xdg-user-dir PICTURES)/screenshots/screenshot_%F_%T.png")
-bindsym Mod1+Sys_Req exec maim -u -s $(date +"$(xdg-user-dir PICTURES)/screenshots/screenshot_%F_%T.png")
+bindsym Print exec maim $($bin/ss-flag) $($bin/ss-name)
+bindsym Mod1+Sys_Req exec maim $($bin/ss-flag) -s $($bin/ss-name)
 bindsym ctrl+space exec dunstctl close
 bindsym ctrl+grave exec dunstctl history-pop
 bindsym ctrl+shift+period exec dunstctl context
@@ -109,7 +111,9 @@ bindsym XF86PowerOff nop
 bindsym XF86Sleep nop
 for_window [title="FLOAT"] floating enable
 for_window [instance="FLOAT"] floating enable
-for_window [instance="VINPUT"] floating enable; exec i3-msg 'border none'; exec i3-msg 'resize set 400 80'
+for_window [title="VINPUT"] floating enable; exec i3-msg 'border none'; exec i3-msg 'resize set 400 80'
+for_window [title="^Modded Slay the Spire$"] floating enable
+for_window [instance="^steam_app_646570$"] border none
 no_focus [class="zoom"]
 mode "resize" {
 bindsym h resize shrink width $mv or $mvppt
@@ -161,15 +165,19 @@ bindsym Shift+Return exec xdotool click 3
 bindsym period exec xdotool mousedown 1
 bindsym comma exec xdotool mouseup 1
 bindsym Escape mode "default"
-bindsym space mode "default"
 bindsym q mode "default"
 bindsym $mod+m mode "default"
+bindsym z exec xdotool click 3
+bindsym x exec xdotool click 1
+bindsym a exec xdotool click 4
+bindsym s exec xdotool click 5
 }
 bindsym $mod+Shift+m mode "mouse"
-set $screenshot "screenshot » [i]mgur [r]ename"
+set $screenshot "screenshot » [i]mgur [r]ename [t]oggle"
 mode $screenshot {
 bindsym i exec $bin/ss-imgur; exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
 bindsym r exec $bin/ss-rename; exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
+bindsym t exec $bin/ss-toggle; exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
 bindsym q exec $bin/ss-; exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
 bindsym Escape exec $bin/ss-; exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
 }

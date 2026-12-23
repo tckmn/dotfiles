@@ -25,6 +25,9 @@ set $bin ~/.config/i3/bin
 
 group "default" {
 
+#bindsym r exec tmux send-keys -t sts p Enter
+#bindsym t exec tmux send-keys -t sts n Enter
+
 # launching programs
 bindsym $mod{,+Shift}+Return exec rofi -show {run,window}
 bindsym $mod{,+Shift}+apostrophe exec {i3-sensible-terminal,firefox}
@@ -37,7 +40,8 @@ bindsym $mod+d kill
 # layouts
 bindsym $mod+{backslash,minus} split {h,v}
 bindsym $mod+f fullscreen toggle
-bindsym $mod+Shift+f exec xdotool getactivewindow windowmove 0 0 windowsize 100% 100%
+bindsym $mod+Shift+f exec xdotool getactivewindow windowmove 0 0 windowsize 1920 1080
+# bindsym $mod+Shift+f exec xdotool getactivewindow windowmove 1920 0 windowsize 1920 1080
 bindsym $mod+{q,w,e} layout {stacking,tabbed,toggle split}
 bindsym $mod{,+Shift}+semicolon {focus mode_,floating }toggle
 
@@ -47,7 +51,9 @@ bindsym $mod{,+Shift}+grave {,move container to }workspace back_and_forth
 bindsym $mod{,+Shift}+comma {,move container to }workspace prev
 bindsym $mod{,+Shift}+period {,move container to }workspace next
 bindsym $mod+x exec $bin/rename-wksp
-bindsym $mod{2|,+Shift,+Control}+{1|u,i,o} {2|focus,move container to,move workspace to} output {1|eDP-1,HDMI-1,HDMI-2}
+# bindsym $mod{2|,+Shift,+Control}+{1|u,i,o} {2|focus,move container to,move workspace to} output {1|DP-1-2.1.6,eDP,HDMI-2}
+bindsym $mod{2|,+Shift,+Control}+{1|u,i,o} {2|focus,move container to,move workspace to} output {1|eDP,DP-1-2.8,DP-1-2.1.1}
+# bindsym $mod{2|,+Shift,+Control}+{1|u,i,o} {2|focus,move container to,move workspace to} output {1|eDP,HDMI-1-0,HDMI-2}
 
 # special windows
 bindsym $mod{,+Shift}+z {,move }scratchpad{ show,}
@@ -60,7 +66,7 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec i3-nagbar -t warning -m 'exit i3?' -b 'yes' 'i3-msg exit'
 
 # screenshot
-bindsym {1|Print,Mod1+Sys_Req} exec maim -u{1|, -s} $(date +"$(xdg-user-dir PICTURES)/screenshots/screenshot_%F_%T.png")
+bindsym {1|Print,Mod1+Sys_Req} exec maim $($bin/ss-flag){1|, -s} $($bin/ss-name)
 
 # notifications
 bindsym ctrl+space exec dunstctl close
@@ -96,6 +102,8 @@ bindsym XF86Sleep nop
 for_window [title="FLOAT"] floating enable
 for_window [instance="FLOAT"] floating enable
 for_window [title="VINPUT"] floating enable; exec i3-msg 'border none'; exec i3-msg 'resize set 400 80'
+for_window [title="^Modded Slay the Spire$"] floating enable
+for_window [instance="^steam_app_646570$"] border none
 
 # stop being obnoxious, zoom
 no_focus [class="zoom"]
@@ -133,14 +141,16 @@ mode "mouse" {
     bindsym {Return,Shift+Return,period,comma} exec xdotool \
         {click 1,click 3,mousedown 1,mouseup 1}
     # return to normal
-    bindsym {Escape,space,q,$mod+m} mode "default"
+    bindsym {Escape,q,$mod+m} mode "default"
+    # 14mv lol
+    bindsym {z,x,a,s} exec xdotool {click 3,click 1,click 4,click 5}
 }
 bindsym $mod+Shift+m mode "mouse"
 
 # useful actions on screenshots
-set $screenshot "screenshot » [i]mgur [r]ename"
+set $screenshot "screenshot » [i]mgur [r]ename [t]oggle"
 mode $screenshot {
-    bindsym {i,r,q,Escape} exec $bin/ss-{imgur,rename,,}; \
+    bindsym {i,r,t,q,Escape} exec $bin/ss-{imgur,rename,toggle,,}; \
         exec kill $(cat /tmp/feh-pid) && rm /tmp/feh-pid; mode default
 }
 bindsym $mod+c exec feh -x -g 500x350 -^ FLOAT "$($bin/ss-last)" & \

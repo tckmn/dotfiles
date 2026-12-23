@@ -10,6 +10,8 @@ BRAE?LG                         algebra
 POF; POFL                       positive; positively
 A/KPAEL                         a capella
 AERNG                           angry
+DEFRT                           desert
+CAM/-L,CAM/*L                   camel
 AF/TAR                          avatar
 AFR                             arrive
 AJD                             adjective
@@ -45,6 +47,7 @@ FE_RCH                          for each
 FLURT                           flutter
 FORCH; FORCHT; FORCHLT          fortune; fortunate; fortunately
 FO_RD                           foreward
+FO_RGT                          forgot
 FRAUL                           from all
 FRA_F                           forgave
 FREFR                           forever
@@ -52,7 +55,7 @@ FRE_CH                          from each
 FRIF; FRIFBL                    forgive; forgivable
 FRIP                            friendship
 FU_LT                           futile
-GA*RLG                          garlic
+GAR*?LG                         garlic
 GARN                            garden
 GEFNT                           against
 GLI_RD                          glider
@@ -169,6 +172,10 @@ XR*ES                           express
 XR*ESHN                         expression
 YA_R                            area
 YO_T; YO_KT                     idiot; idiotic
+B-M                             BPM
+HA_FL                           hazel
+ORB                             orb
+XIL/RA_GT                       exhilarating
 
 # -G = king
 FA_G            faking
@@ -255,6 +262,7 @@ BERT; BERT²,BE_RT               better; Bert
 BURT; BURT²,BU_RT               butter; Burt
 BOID; BO*ID                     body; Boyd
 BRO; BRO_; BRO_*                bro; borrow; borough
+DANGS                           dancing
 GIRT; GIRT²                     guitar; girt
 GRIFM; GR*IFM                   algorithm; organism
 HARLD; HA*RLD                   hardly; Harold
@@ -487,6 +495,9 @@ BUBS/DROP       bubsdrop
 DMO_/DASH       demodash
 DMO_/HI_P/ER    demohyper
 DMO_/HI_RP      demohyper
+
+ST*S            STS
+ST*S²           Slay the Spire
 
 HUPT            100%
 LO_PT           low%

@@ -6,6 +6,8 @@ augroup preplug
     au! FileType tex imap [[ \( | imap ] <plug>(vimtex-delim-close)
     au! ColorScheme * hi def CoqtailChecked guibg=#113311 | hi def CoqtailSent guibg=#007630
 augroup end
+unmap <Tab>
+iunmap <Tab>
 
 call plug#begin()
 " motions/commands
@@ -23,6 +25,7 @@ Plug 'vim-scripts/a.vim'
 Plug 'whonore/Coqtail'
 " appearance
 Plug 'tckmn/base16-vim', { 'branch': 'fix-slugs' }
+Plug 'ap/vim-css-color'
 " autocompletion
 Plug 'tpope/vim-endwise'
 Plug 'tckmn/vim-minisnip'
@@ -64,7 +67,13 @@ let g:html_indent_inctags='html,body,head,tbody'
 set cinoptions=l1
 augroup langs
   au! FileType scheme inoremap <buffer> <C-\> λ
-  au! FileType coq nnoremap <silent> <cr> :CoqToLine<cr>| let b:commentary_format='(*%s*)'
+  " why does the Plug mapping break for the goal ones?
+  au! FileType coq let b:commentary_format='(*%s*)'|
+              \nmap <buffer> <cr> <Plug>CoqToLine|
+              \nmap <silent> <buffer> ]g :CoqGotoGoalNext<cr>|
+              \nmap <silent> <buffer> [g :CoqGotoGoalPrev<cr>|
+              \nmap <buffer> <A-e> <Plug>CoqJumpToError|
+              \nmap <buffer> <A-i> <Plug>CoqInterrupt
   au! BufRead all-packages.nix setl fdm=expr fde=getline(v:lnum)!~'###'
 augroup end
 
@@ -104,6 +113,7 @@ set undofile            " persistent undo
 set nostartofline       " reasonable behavior for e.g. <C-v>G
 set nrformats=bin,hex   " not octal, so <C-a> on 07 isn't 010
 set noautoread          " nvim has this on by default, which is dangerous
+set spellcapcheck=""
 set tabstop=4 shiftwidth=4 softtabstop=4 expandtab autoindent
 
 " helpers for complex mappings
